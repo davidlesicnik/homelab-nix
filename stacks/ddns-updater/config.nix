@@ -16,6 +16,10 @@ let
       proxied = true;
     }
     {
+      domain = "jellyfin.lesicnik.eu";
+      proxied = false;
+    }
+    {
       domain = "login.lesicnik.eu";
       proxied = true;
     }

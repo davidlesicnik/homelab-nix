@@ -15,6 +15,20 @@ let
   '';
 in
 {
+  sops.secrets."opengym/oidc_client_secret" = {
+    sopsFile = ./secrets.yaml;
+    key = "oidc_client_secret";
+  };
+  sops.templates."opengym-api.env" = {
+    content = ''
+      OIDC_CLIENT_SECRET=${config.sops.placeholder."opengym/oidc_client_secret"}
+    '';
+    owner = "containers";
+    group = "containers";
+    mode = "0400";
+    restartUnits = [ "podman-opengym-api.service" ];
+  };
+
   virtualisation.oci-containers.containers = {
     opengym-web = {
       imageManifest = ./Dockerfile;
@@ -48,7 +62,13 @@ in
         INVITE_ONLY = "1";
         FIRST_USER_ADMIN = "1";
         ALLOW_GUEST = "0";
+        OIDC_ISSUER = "https://login.lesicnik.eu";
+        OIDC_CLIENT_ID = "opengym";
+        OIDC_LABEL = "Authelia";
+        OIDC_SCOPES = "openid profile email groups";
+        OIDC_ALLOWED_GROUPS = "admins";
       };
+      environmentFiles = [ config.sops.templates."opengym-api.env".path ];
       volumes = [ "opengym-data:/data" ];
       healthcheck.command = [
         "wget"
@@ -87,8 +107,8 @@ in
       after = [ networkUnit ];
     };
     podman-opengym-api = {
-      requires = [ networkUnit ];
-      after = [ networkUnit ];
+      requires = [ networkUnit "sops-install-secrets.service" ];
+      after = [ networkUnit "sops-install-secrets.service" ];
     };
   };
 }

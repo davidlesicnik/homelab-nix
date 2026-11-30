@@ -15,6 +15,7 @@
     ../../stacks/ha-tablet
     ../../stacks/ddns-updater
     ../../stacks/kiosk
+    ../../stacks/opengym
     ../../stacks/beszel
     ../../stacks/dockhand
     ../../stacks/qbittorrent

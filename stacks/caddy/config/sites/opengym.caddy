@@ -1,0 +1,7 @@
+gym.lesicnik.eu {
+    encode zstd gzip
+
+    reverse_proxy opengym-web:8080 {
+        header_up CF-Connecting-IP {remote_host}
+    }
+}

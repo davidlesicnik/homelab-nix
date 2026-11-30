@@ -12,6 +12,10 @@ let
       proxied = true;
     }
     {
+      domain = "gym.lesicnik.eu";
+      proxied = false;
+    }
+    {
       domain = "ha.lesicnik.eu";
       proxied = true;
     }

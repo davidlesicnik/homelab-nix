@@ -1,1 +1,1 @@
-FROM ghcr.io/damongolding/immich-kiosk:0.47.1
+FROM ghcr.io/damongolding/immich-kiosk:0.48.0

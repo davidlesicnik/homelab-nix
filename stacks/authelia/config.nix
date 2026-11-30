@@ -153,6 +153,21 @@
           userinfo_signed_response_alg = "none";
         }
         {
+          client_id = "opengym";
+          client_name = "openGym";
+          client_secret = (secret "oidc_client_opengym_json");
+          public = false;
+          authorization_policy = "two_factor";
+          redirect_uris = [ "https://gym.lesicnik.eu/api/oidc/callback" ];
+          scopes = [ "openid" "profile" "email" "groups" ];
+          response_types = [ "code" ];
+          grant_types = [ "authorization_code" ];
+          require_pkce = true;
+          pkce_challenge_method = "S256";
+          token_endpoint_auth_method = "client_secret_basic";
+          userinfo_signed_response_alg = "none";
+        }
+        {
           client_id = "proxmox-pve";
           client_name = "Proxmox VE";
           client_secret = (secret "oidc_client_proxmox_ve_json");

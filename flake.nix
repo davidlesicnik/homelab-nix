@@ -2,7 +2,7 @@
   description = "NixOS configurations for the homelab";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     caddy-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     disko = {
       url = "github:nix-community/disko";
@@ -67,7 +67,6 @@
         nixpkgs.lib.genAttrs
           [
             "aarch64-darwin"
-            "x86_64-darwin"
             "aarch64-linux"
             "x86_64-linux"
           ]

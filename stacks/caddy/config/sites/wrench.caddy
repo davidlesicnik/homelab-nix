@@ -1,0 +1,4 @@
+wrench.lesicnik.eu {
+    import cert
+    reverse_proxy wrench:8080
+}

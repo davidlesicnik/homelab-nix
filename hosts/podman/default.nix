@@ -16,6 +16,7 @@
     ../../stacks/ddns-updater
     ../../stacks/kiosk
     ../../stacks/opengym
+    ../../stacks/wrench
     ../../stacks/beszel
     ../../stacks/dockhand
     ../../stacks/qbittorrent

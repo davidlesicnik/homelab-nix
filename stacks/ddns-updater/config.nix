@@ -32,6 +32,10 @@ let
       proxied = false;
     }
     {
+      domain = "wrench.lesicnik.eu";
+      proxied = true;
+    }
+    {
       domain = "phone.lesicnik.eu";
       proxied = true;
     }

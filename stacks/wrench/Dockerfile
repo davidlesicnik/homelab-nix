@@ -1,1 +1,1 @@
-FROM ghcr.io/davidlesicnik/wrench:sha-0ea01634e518ff9eaf11a2f697e9208acc2133ea
+FROM ghcr.io/davidlesicnik/wrench:sha-2a94c4904a04677ba0260ffba5e242b765e33991@sha256:2d35c2dc81b7fc9e47f2e996a71cad4c6cef3363c03c9ceefeb1cdb70f11e153

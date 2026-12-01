@@ -32,7 +32,6 @@ in
   virtualisation.oci-containers.containers = {
     opengym-web = {
       imageManifest = ./Dockerfile;
-      dependsOn = [ "opengym-api" ];
       networks = [ "proxy" "opengym" ];
       environment = {
         BACKEND = "opengym-api";
@@ -104,7 +103,9 @@ in
     };
     podman-opengym-web = {
       requires = [ networkUnit ];
-      after = [ networkUnit ];
+      # Keep the web container up when Restic stops the API for a cold copy.
+      wants = [ "podman-opengym-api.service" ];
+      after = [ networkUnit "podman-opengym-api.service" ];
     };
     podman-opengym-api = {
       requires = [ networkUnit "sops-install-secrets.service" ];

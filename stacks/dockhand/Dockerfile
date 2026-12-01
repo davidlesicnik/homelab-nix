@@ -1,1 +1,1 @@
-FROM docker.io/fnsys/dockhand:v1.0.59
+FROM docker.io/fnsys/dockhand:v1.0.60

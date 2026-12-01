@@ -28,6 +28,8 @@ updates:
       - dependency-name: git.lesicnik.eu/david/ha-tablet
       # The HA Phone build pipeline owns this image pin.
       - dependency-name: git.lesicnik.eu/david/ha-phone
+      # The Wrench build pipeline owns this image pin.
+      - dependency-name: ghcr.io/davidlesicnik/wrench
       # PostgreSQL majors stay at each stack's migrated version.
       - dependency-name: library/postgres
         update-types: ["version-update:semver-major"]

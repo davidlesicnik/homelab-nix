@@ -1,1 +1,1 @@
-FROM ghcr.io/duartesantos8/opengym-mcp:1.4.5
+FROM ghcr.io/duartesantos8/opengym-mcp:1.4.6

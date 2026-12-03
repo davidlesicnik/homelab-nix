@@ -7,8 +7,9 @@ let
   containerUser = config.users.users.containers;
   userManager = "user@${toString containerUser.uid}.service";
   networkUnit = "podman-network-opengym.service";
+  publicOrigin = "https://gym.lesicnik.eu";
   resolverSetup = pkgs.writeShellScript "opengym-podman-resolver.envsh" ''
-    # Nginx resolves the API on each request. Use Podman's network DNS.
+    # Nginx resolves the API and MCP upstreams using Podman's network DNS.
     RESOLVER="$(awk '$1 == "nameserver" { print $2; exit }' /etc/resolv.conf)"
     test -n "$RESOLVER"
     export RESOLVER
@@ -35,6 +36,7 @@ in
       networks = [ "proxy" "opengym" ];
       environment = {
         BACKEND = "opengym-api";
+        MCP_BACKEND = "opengym-mcp";
         NGINX_PORT = "8080";
         # Caddy sets this header from the peer address before forwarding.
         CF_CONNECTING_IP = "$http_cf_connecting_ip";
@@ -55,7 +57,8 @@ in
       networks = [ "opengym" ];
       environment = {
         RP_ID = "gym.lesicnik.eu";
-        ORIGIN = "https://gym.lesicnik.eu";
+        ORIGIN = publicOrigin;
+        MCP = "on";
         DATA_DIR = "/data";
         TRUST_PROXY = "1";
         INVITE_ONLY = "1";
@@ -75,6 +78,22 @@ in
         "-O"
         "/dev/null"
         "http://127.0.0.1:3000/api/health"
+      ];
+    };
+
+    # Nix declares the sidecar directly, equivalent to Compose's mcp profile.
+    opengym-mcp = {
+      imageManifest = ./mcp.Dockerfile;
+      networks = [ "opengym" ];
+      environment = {
+        OPENGYM_API_URL = "http://opengym-api:3000";
+        ORIGIN = publicOrigin;
+      };
+      healthcheck.command = [
+        "wget"
+        "--spider"
+        "-q"
+        "http://127.0.0.1:3100/mcp/health"
       ];
     };
   };
@@ -104,6 +123,14 @@ in
     podman-opengym-web = {
       requires = [ networkUnit ];
       # Keep the web container up when Restic stops the API for a cold copy.
+      wants = [
+        "podman-opengym-api.service"
+        "podman-opengym-mcp.service"
+      ];
+      after = [ networkUnit "podman-opengym-api.service" ];
+    };
+    podman-opengym-mcp = {
+      requires = [ networkUnit ];
       wants = [ "podman-opengym-api.service" ];
       after = [ networkUnit "podman-opengym-api.service" ];
     };

@@ -1,1 +1,1 @@
-FROM git.lesicnik.eu/david/ha-phone:de54041a4e3aaf5089aa9b91220f7f1ff7d5048d@sha256:c8cf344cf7e00667fa8ea24247d5bada23afde5e0a6e498a76697facbbbf7548
+FROM git.lesicnik.eu/david/ha-phone:425eeea6ab92e3b93e2ee82dd2072ce1f442b3e9@sha256:c324bba1c703391fc557accb02f127bdb8810ca751cce9cbcdaa58ce456e9ba6

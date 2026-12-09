@@ -1,1 +1,1 @@
-FROM adguard/adguardhome:v1.0.0
+FROM adguard/adguardhome:v1.0.1

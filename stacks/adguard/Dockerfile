@@ -1,1 +1,1 @@
-FROM adguard/adguardhome:v1.0.1
+FROM docker.io/adguard/adguardhome:v1.0.1

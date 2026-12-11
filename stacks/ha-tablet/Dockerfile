@@ -1,1 +1,1 @@
-FROM git.lesicnik.eu/david/ha-tablet:16d67e45486663fb2112e9a0fca32dbd623928e8@sha256:c6fa030bb8217e7c2e744508075cc3c31cd5ef071572edca4cf75934bddaf4e1
+FROM git.lesicnik.eu/david/ha-tablet:f79915c198822a7931aed4c8d9b9ac47f5af7159@sha256:3959be34b9ea7d23fc79eee3ab668906b74c5eb9bb71d3a517f6a9ecab73a479

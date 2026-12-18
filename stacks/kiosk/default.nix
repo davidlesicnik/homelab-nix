@@ -14,8 +14,12 @@
     networks = [ "proxy" ];
     labels."dockhand.url" = "https://kiosk.lesicnik.eu";
     environment = import ./config.nix;
+    entrypoint = "/bin/sh";
+    cmd = [ "/run/kiosk-entrypoint.sh" ];
     volumes = [
       "folderframe-config:/config"
+      "${./folderframe.config.json}:/config/folderframe.config.json:ro"
+      "${./entrypoint.sh}:/run/kiosk-entrypoint.sh:ro"
       "/mnt/media/photos/iCloud-Kiosk/Display:/media/Kiosk:ro"
     ];
   };

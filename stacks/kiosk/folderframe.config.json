@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "photos",
+      "label": "Photo Frame",
+      "path": "photos/"
+    }
+  ],
+  "defaults": {
+    "view": "all",
+    "interval": 1800,
+    "imageMode": "fit",
+    "shuffle": true,
+    "autoplay": true,
+    "tvMode": true,
+    "controls": false,
+    "showFilenames": false,
+    "rememberPreferences": false
+  }
+}

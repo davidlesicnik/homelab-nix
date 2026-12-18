@@ -300,7 +300,8 @@ journalctl -u podman-ddns-updater.service -n 30 --no-pager
 
 ## FolderFrame
 
-`kiosk/config.nix` configures automatic shuffle playback every 15 minutes. Caddy
+`kiosk/folderframe.config.json` configures a controls-free, shuffled slideshow
+every 30 minutes. `kiosk/entrypoint.sh` extends the upstream interval list. Caddy
 serves `https://kiosk.lesicnik.eu` through `folderframe:8080` on `proxy` using
 local DNS. The container mounts only the curated album display
 folder `/mnt/media/photos/iCloud-Kiosk/Display`, read-only, and keeps its index

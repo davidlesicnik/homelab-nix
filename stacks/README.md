@@ -306,7 +306,7 @@ Authelia authentication. The container mounts only the curated album display
 folder `/mnt/media/photos/iCloud-Kiosk/Display`, read-only, and keeps its index
 and thumbnails in `folderframe-config`.
 
-The UGI iCloud archive job syncs the personal `Kiosk` album to the dedicated
+The UGI iCloud archive job syncs the personal `Photo Frame` album to the dedicated
 NAS directory. `kiosk/sync-album.sh` assembles the current display selection
 from an independently downloaded cache. Changes to album membership take effect
 after the nightly 04:15 archive run and the next five-minute FolderFrame scan.

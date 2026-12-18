@@ -3,13 +3,14 @@
 # Only Display is exported to FolderFrame; Cache holds the downloaded stills.
 sync_kiosk() (
     provider=parameter
+    album="Photo Frame"
     kiosk=/kiosk
     cache=$kiosk/Cache
     display=$kiosk/Display
 
     albums=$(icloud --mfa-no-auto-push --library PrimarySync --list-albums </dev/null) || exit 1
-    if ! printf '%s\n' "$albums" | grep -Fxq Kiosk; then
-        log 'Kiosk album is not available yet.'
+    if ! printf '%s\n' "$albums" | grep -Fxq -- "$album"; then
+        log "$album album is not available yet."
         exit 2
     fi
 
@@ -19,7 +20,7 @@ sync_kiosk() (
     mkdir -p "$cache" "$display" || exit 1
 
     kiosk_download() {
-        icloud --mfa-no-auto-push --library PrimarySync --album Kiosk \
+        icloud --mfa-no-auto-push --library PrimarySync --album "$album" \
             --folder-structure none --file-match-policy name-id7 \
             --size original --skip-videos --skip-live-photos "$@" </dev/null
     }
@@ -65,5 +66,5 @@ sync_kiosk() (
             rm -- "$path" || exit 1
         fi
     done
-    log "Kiosk album synchronized ($(wc -l < "$work/selection" | tr -d ' ') photos)."
+    log "$album album synchronized ($(wc -l < "$work/selection" | tr -d ' ') photos)."
 )

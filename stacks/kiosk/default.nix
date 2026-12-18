@@ -1,37 +1,33 @@
-{ config, lib, ... }:
+{ lib, pkgs, ... }:
 {
-  sops.secrets."kiosk/immich_api_key" = {
-    sopsFile = ./secrets.yaml;
-    key = "immich_api_key";
-  };
-  sops.templates."kiosk.env" = {
-    content = ''
-      KIOSK_IMMICH_API_KEY=${config.sops.placeholder."kiosk/immich_api_key"}
-    '';
-    owner = "containers";
-    group = "containers";
-    mode = "0400";
-    restartUnits = [ "podman-immich-kiosk.service" ];
-  };
-
-  virtualisation.oci-containers.containers.immich-kiosk = {
+  virtualisation.oci-containers.containers.folderframe = {
     imageManifest = ./Dockerfile;
     healthcheck.command = [
-      "/kiosk"
-      "--healthcheck"
+      "wget"
+      "-q"
+      "-T"
+      "5"
+      "-O"
+      "/dev/null"
+      "http://127.0.0.1:8080/"
     ];
     networks = [ "proxy" ];
     labels."dockhand.url" = "https://kiosk.lesicnik.eu";
-    # Changes to these settings regenerate the service and recreate the container.
     environment = import ./config.nix;
-    environmentFiles = [ config.sops.templates."kiosk.env".path ];
-    volumes = [ "kiosk-config:/config" ];
-    extraOptions = [ "--tty" ];
+    volumes = [
+      "folderframe-config:/config"
+      "/mnt/media/photos/iCloud-Kiosk/Display:/media/Kiosk:ro"
+    ];
   };
 
-  systemd.services.podman-immich-kiosk = {
-    requires = [ "sops-install-secrets.service" ];
-    after = [ "sops-install-secrets.service" ];
+  systemd.services.podman-folderframe = {
+    requires = [ "mnt-media.mount" ];
+    after = [ "mnt-media.mount" ];
+    bindsTo = [ "mnt-media.mount" ];
+    preStart = lib.mkBefore ''
+      ${pkgs.util-linux}/bin/findmnt --noheadings --types nfs,nfs4 --mountpoint /mnt/media >/dev/null
+      test -d /mnt/media/photos/iCloud-Kiosk/Display
+    '';
     serviceConfig.Restart = lib.mkForce "always";
   };
 }

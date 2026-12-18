@@ -103,7 +103,10 @@ phone.lesicnik.eu {
 
 kiosk.lesicnik.eu {
     import cert
-    reverse_proxy immich-kiosk:3000
+    forward_auth authelia:9091 {
+        uri /api/authz/forward-auth
+    }
+    reverse_proxy folderframe:8080
 }
 
 login.lesicnik.eu {

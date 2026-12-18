@@ -298,19 +298,30 @@ systemctl status podman-ddns-updater.service
 journalctl -u podman-ddns-updater.service -n 30 --no-pager
 ```
 
-## Immich Kiosk
+## FolderFrame
 
-`kiosk/config.nix` holds the Immich URL, album, display duration, locale and
-screensaver settings. Commit and push changes to `main`; GitOps recreates the
-container with the new settings. The Immich API key is encrypted in
-`kiosk/secrets.yaml`, and credential changes also restart the container.
+`kiosk/config.nix` configures automatic shuffle playback every 15 minutes. Caddy
+serves `https://kiosk.lesicnik.eu` through `folderframe:8080` on `proxy`, with
+Authelia authentication. The container mounts only the curated album display
+folder `/mnt/media/photos/iCloud-Kiosk/Display`, read-only, and keeps its index
+and thumbnails in `folderframe-config`.
 
-The image is pinned to `0.45.2`. Volume `kiosk-config` persists `/config`.
-Caddy serves `https://kiosk.lesicnik.eu` through `immich-kiosk:3000` on `proxy`.
+The UGI iCloud archive job syncs the personal `Kiosk` album to the dedicated
+NAS directory. `kiosk/sync-album.sh` assembles the current display selection
+from an independently downloaded cache. Changes to album membership take effect
+after the nightly 04:15 archive run and the next five-minute FolderFrame scan.
+The full iCloud archive is separate. To request an immediate album sync on UGI:
 
 ```sh
-systemctl status podman-immich-kiosk.service
-journalctl -u podman-immich-kiosk.service -n 30 --no-pager
+cd /home/david/docker/icloud-photo-archive
+docker compose exec -T archive sh /job/archive.sh kiosk
+```
+
+On the Podman host:
+
+```sh
+systemctl status podman-folderframe.service
+journalctl -u podman-folderframe.service -n 30 --no-pager
 ```
 
 ## Beszel

@@ -1,1 +1,1 @@
-FROM ghcr.io/damongolding/immich-kiosk:0.48.1
+FROM docker.io/thegrog/folderframe:v0.12.0
